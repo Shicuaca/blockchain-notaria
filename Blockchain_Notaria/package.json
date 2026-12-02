@@ -1,0 +1,45 @@
+{
+  "name": "nexo-notarial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gestión documental e integridad técnica para actuaciones notariales extraprotocolarias en Perú",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.js && npm run db:generate && npm run db:migrate",
+    "dev:api": "npm run dev --workspace=api",
+    "dev:web": "npm run dev --workspace=web",
+    "db:generate": "prisma generate --schema api/prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema api/prisma/schema.prisma",
+    "db:migrate:dev": "prisma migrate dev --schema api/prisma/schema.prisma",
+    "build": "npm run build --workspace=web",
+    "blockchain:wallet": "node scripts/create-blockchain-wallet.js",
+    "blockchain:deploy": "node scripts/deploy-blockchain.js",
+    "blockchain:credits": "node scripts/manage-credits.js",
+    "test:contracts": "hardhat test --config hardhat.config.js",
+    "test": "npm run test --workspace=api"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.14.4"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.0.8",
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.12",
+    "chai": "4.5.0",
+    "hardhat": "2.26.3",
+    "solc": "0.8.38"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "solc": {
+      "tmp": "0.2.7"
+    }
+  }
+}

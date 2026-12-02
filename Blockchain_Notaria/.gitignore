@@ -1,0 +1,9 @@
+.env
+node_modules/
+web/dist/
+private-storage/
+*.db
+*.log
+contracts/artifacts/
+contracts/cache/
+coverage/
